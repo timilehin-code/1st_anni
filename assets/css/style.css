@@ -1,0 +1,331 @@
+ body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ff9ec4, #ffccd5);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23ff4081" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'), auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #d5006d;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 1rem auto;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff4081;
+            transform: rotate(-45deg);
+            animation: float 5s linear infinite;
+            opacity: 0.8;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff4081;
+            border-radius: 50%;
+        }
+
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart:after {
+            left: 10px;
+            top: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(-45deg); opacity: 0; }
+        }
+
+        #message {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 3s ease-in-out;
+        }
+
+        button {
+            background: #d5006d;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            margin: 1rem auto;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:hover {
+            background: #b0005a;
+            transform: scale(1.05);
+        }
+
+        button::after {
+            content: '💖';
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            right: 10px;
+        }
+
+        button:hover::after {
+            opacity: 1;
+        }
+
+        #hidden-message {
+            display: none;
+            font-style: italic;
+            color: #ff4081;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        #typewriter {
+            font-size: 1.5rem;
+            color: #d5006d;
+            min-height: 2rem;
+            display: inline-block;
+        }
+
+        .prompt {
+            font-size: 1rem;
+            color: #d5006d;
+            margin-top: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Photo Gallery */
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .gallery img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s, opacity 0.5s;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.1);
+        }
+
+        .gallery img:nth-child(1) { animation-delay: 0.5s; }
+        .gallery img:nth-child(2) { animation-delay: 1s; }
+        .gallery img:nth-child(3) { animation-delay: 1.5s; }
+
+        /* Audio Button */
+        .audio-btn {
+            background: #ff4081;
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+        }
+
+        .audio-btn:hover {
+            background: #d81b60;
+        }
+
+        /* Love Letter Animation */
+        .letter-container {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin: 2rem auto;
+            perspective: 1000px;
+        }
+
+        .envelope {
+            width: 100%;
+            height: 100%;
+            background: #ffebee;
+            border: 2px solid #d5006d;
+            position: relative;
+            transition: transform 1s ease;
+            transform-style: preserve-3d;
+        }
+
+        .envelope.open {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-front, .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .envelope-front {
+            background: #ffebee;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .envelope-front::before {
+            content: '💌';
+            font-size: 2rem;
+            color: #d5006d;
+        }
+
+        .envelope-back {
+            background: #fff;
+            transform: rotateX(180deg);
+            padding: 1rem;
+            overflow-y: auto;
+            border-radius: 10px;
+        }
+
+        .letter-content {
+            font-size: 1rem;
+            color: #333;
+            text-align: left;
+            line-height: 1.5;
+            display: none;
+        }
+
+        .letter-content.show {
+            display: block;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        #letter-btn {
+            background: #ff4081;
+        }
+
+        #letter-btn:hover {
+            background: #d81b60;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            p {
+                font-size: 1rem;
+                padding: 0 1rem;
+            }
+
+            button {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            #message {
+                max-width: 90%;
+            }
+
+            #typewriter {
+                font-size: 1.2rem;
+            }
+
+            .gallery img {
+                width: 150px;
+                height: 100px;
+            }
+
+            .letter-container {
+                width: 250px;
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            p {
+                font-size: 0.9rem;
+            }
+
+            #typewriter {
+                font-size: 1rem;
+            }
+
+            .gallery img {
+                width: 120px;
+                height: 80px;
+            }
+
+            .letter-container {
+                width: 200px;
+                height: 150px;
+            }
+
+            .letter-content {
+                font-size: 0.9rem;
+            }
+        }
